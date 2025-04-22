@@ -1,60 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Auto-Updating Photo Gallery</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LuHi Photo Gallery</title>
   <style>
     body {
-      font-family: sans-serif;
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0d0d0d;
+      color: #f2f2f2;
+    }
+
+    h1 {
       text-align: center;
-      background: #f5f5f5;
+      margin-top: 1.5rem;
+      font-size: 2.5rem;
+      color: #fff;
     }
-    .gallery img {
-      max-width: 200px;
-      margin: 10px;
-      border-radius: 8px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    }
+
     .gallery {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
     }
-    a {
-      display: inline-block;
-      margin-bottom: 20px;
-      color: #007acc;
+
+    .gallery-item {
+      background-color: #1a1a1a;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .gallery-item a {
+      text-decoration: none;
     }
   </style>
 </head>
 <body>
-  <h1>📸 Photo Gallery</h1>
-  <div class="gallery" id="gallery"></div>
+  <h1>LuHi School Store Photo Gallery</h1>
 
-  <script>
-    const images = [
-      "image1.jpg",
-      "image2.jpg",
-      "image3.jpg"
-      // Add new image filenames here as you upload
-    ];
-
-    const gallery = document.getElementById('gallery');
-    const basePath = "images/";
-
-    images.forEach(name => {
-      const link = document.createElement('a');
-      link.href = basePath + name;
-      link.download = name;
-      link.target = "_blank";
-
-      const img = document.createElement('img');
-      img.src = basePath + name;
-      img.alt = name;
-
-      link.appendChild(img);
-      gallery.appendChild(link);
-    });
-  </script>
+  <div class="gallery">
+    <!-- Images -->
+    <div class="gallery-item">
+      <a href="images/Gray no trash.png" download>
+        <img src="images/Gray no trash.png" alt="Gray No Trash">
+      </a>
+    </div>
+    <div class="gallery-item">
+      <a href="images/Orange no trash.png" download>
+        <img src="images/Orange no trash.png" alt="Orange No Trash">
+      </a>
+    </div>
+    <div class="gallery-item">
+      <a href="images/Hey you have you.png" download>
+        <img src="images/Hey you have you.png" alt="Hey You Have You">
+      </a>
+    </div>
+    <div class="gallery-item">
+      <a href="images/grey plain luhi L.png" download>
+        <img src="images/grey plain luhi L.png" alt="Grey Plain Luhi L">
+      </a>
+    </div>
+    <div class="gallery-item">
+      <a href="images/Change note for SS.png" download>
+        <img src="images/Change note for SS.png" alt="Change Note for SS">
+      </a>
+    </div>
+    <div class="gallery-item">
+      <a href="images/black-grey.png" download>
+        <img src="images/black-grey.png" alt="Black Grey">
+      </a>
+    </div>
+    <div class="gallery-item">
+      <a href="images/(NO LUHI L) School store background with CC.png" download>
+        <img src="images/(NO LUHI L) School store background with CC.png" alt="No Luhi L School Store Background with CC">
+      </a>
+    </div>
+    <div class="gallery-item">
+      <a href="images/(YES LUHI L)School store background.png" download>
+        <img src="images/(YES LUHI L)School store background.png" alt="Yes Luhi L School Store Background">
+      </a>
+    </div>
+    <div class="gallery-item">
+      <a href="images/Register 2.png" download>
+        <img src="images/Register 2.png" alt="Register 2">
+      </a>
+    </div>
+    <div class="gallery-item">
+      <a href="images/Register 1.png" download>
+        <img src="images/Register 1.png" alt="Register 1">
+      </a>
+    </div>
+  </div>
 </body>
 </html>
