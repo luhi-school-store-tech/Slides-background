@@ -53,60 +53,33 @@
   </style>
 </head>
 <body>
-  <h1>LuHi School Store Photo Gallery</h1>
+  <h1>📸 Photo Gallery</h1>
+  <div class="gallery" id="gallery"></div>
 
-  <div class="gallery">
-    <!-- Images -->
-    <div class="gallery-item">
-      <a href="images/Gray no trash.png" download>
-        <img src="images/Gray no trash.png" alt="Gray No Trash">
-      </a>
-    </div>
-    <div class="gallery-item">
-      <a href="images/Orange no trash.png" download>
-        <img src="images/Orange no trash.png" alt="Orange No Trash">
-      </a>
-    </div>
-    <div class="gallery-item">
-      <a href="images/Hey you have you.png" download>
-        <img src="images/Hey you have you.png" alt="Hey You Have You">
-      </a>
-    </div>
-    <div class="gallery-item">
-      <a href="images/grey plain luhi L.png" download>
-        <img src="images/grey plain luhi L.png" alt="Grey Plain Luhi L">
-      </a>
-    </div>
-    <div class="gallery-item">
-      <a href="images/Change note for SS.png" download>
-        <img src="images/Change note for SS.png" alt="Change Note for SS">
-      </a>
-    </div>
-    <div class="gallery-item">
-      <a href="images/black-grey.png" download>
-        <img src="images/black-grey.png" alt="Black Grey">
-      </a>
-    </div>
-    <div class="gallery-item">
-      <a href="images/(NO LUHI L) School store background with CC.png" download>
-        <img src="images/(NO LUHI L) School store background with CC.png" alt="No Luhi L School Store Background with CC">
-      </a>
-    </div>
-    <div class="gallery-item">
-      <a href="images/(YES LUHI L)School store background.png" download>
-        <img src="images/(YES LUHI L)School store background.png" alt="Yes Luhi L School Store Background">
-      </a>
-    </div>
-    <div class="gallery-item">
-      <a href="images/Register 2.png" download>
-        <img src="images/Register 2.png" alt="Register 2">
-      </a>
-    </div>
-    <div class="gallery-item">
-      <a href="images/Register 1.png" download>
-        <img src="images/Register 1.png" alt="Register 1">
-      </a>
-    </div>
-  </div>
+  <script>
+    const images = [
+      "image1.jpg",
+      "image2.jpg",
+      "image3.jpg"
+      // Add new image filenames here as you upload
+    ];
+
+    const gallery = document.getElementById('gallery');
+    const basePath = "images/";
+
+    images.forEach(name => {
+      const link = document.createElement('a');
+      link.href = basePath + name;
+      link.download = name;
+      link.target = "_blank";
+
+      const img = document.createElement('img');
+      img.src = basePath + name;
+      img.alt = name;
+
+      link.appendChild(img);
+      gallery.appendChild(link);
+    });
+  </script>
 </body>
 </html>
